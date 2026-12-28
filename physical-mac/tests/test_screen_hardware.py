@@ -31,6 +31,13 @@ class HardwareScreenTests(unittest.TestCase):
     def test_positive_cpufamily_is_accepted(self):
         self.screen(**{'hw.cpufamily':'458787763'})
 
+    def test_cpufamily_32_bit_limits_are_accepted(self):
+        for value in (-2**31,0,2**31-1,2**31,2**32-1):
+            with self.subTest(value=value):self.screen(**{'hw.cpufamily':str(value)})
+
+    def test_cpufamily_outside_32_bits_is_rejected(self):
+        for value in (-2**31-1,2**32,-2**32,10**10,-10**20):self.rejected('hw.cpufamily',str(value))
+
     def test_malformed_cpufamily_is_rejected(self):
         for value in ('-','--143893734','- 143893734','-143893734 ','-143893734\n','143893734-','-1438-93734','+143893734','-0x1f','-1.5','\u2212143893734',-143893734):
             self.rejected('hw.cpufamily',value)

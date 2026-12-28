@@ -51,6 +51,9 @@ def tech(v):
     return True
 
 def safe_token(v):return isinstance(v,str) and len(v)<=160 and bool(re.fullmatch(r'[A-Za-z0-9_.-]+',v))
+def cpufamily(v):
+    # A 32-bit identifier. sysctl can print it as signed, so accept either reading of the same 32 bits.
+    return isinstance(v,str) and bool(re.fullmatch(r'-?[0-9]{1,10}',v)) and -2**31<=int(v)<2**32
 def hardware(h,anchors,build):
     need(h['lock']==anchors['lock_sha256'] and h['probe']==build['binary_sha256'] and h['machine']=='arm64')
     need(h['ct']=='9.0' and h['numpy']=='2.3.5' and h['torch']=='2.7.0' and re.fullmatch(r'3\.12\.\d+',h['python']))
@@ -60,8 +63,8 @@ def hardware(h,anchors,build):
             need(re.fullmatch(r'hw\.(?:model|cpufamily|cputype|cpusubtype|byteorder|memsize|ncpu|cachelinesize|pagesize|nperflevels|optional\.(?:neon|arm\.FEAT_SHA(?:3|256))|(?:perflevel(?:[0-9]|1[0-5])\.)?(?:logicalcpu|physicalcpu|l1dcachesize|l1icachesize|l2cachesize|l3cachesize|cpusperl2|cpusperl3))',k))
         else:need(k in 'machine lock probe compiler ct numpy torch all available all_device_details available_device_details os build sdk xcode swift hardware_inventory python machdep.cpu.brand_string kern.hv_vmm_present'.split())
     for k,val in h.items():
-        # sysctl prints hw.cpufamily as a signed 32-bit integer, so real chips can report it as negative.
-        if k.startswith('hw.') and k!='hw.model':need(val is None or isinstance(val,str) and (val=='' or re.fullmatch(r'-?[0-9]+' if k=='hw.cpufamily' else r'[0-9]+',val)))
+        if k=='hw.cpufamily':need(val is None or val=='' or cpufamily(val))
+        elif k.startswith('hw.') and k!='hw.model':need(val is None or isinstance(val,str) and (val=='' or re.fullmatch(r'[0-9]+',val)))
     need(h['hw.model'] is not None and re.fullmatch(r'[A-Za-z]+[0-9]+,[0-9]+',h['hw.model']))
     need(re.fullmatch(r'Apple [A-Za-z0-9][A-Za-z0-9 ()+-]{0,40}',h['machdep.cpu.brand_string']))
     need(h.get('kern.hv_vmm_present') in ('0','1','',None))
