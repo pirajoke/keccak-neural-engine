@@ -1,0 +1,20 @@
+{
+  "placement": "NOT DEMONSTRATED",
+  "cells": [
+    {
+      "label": "Control",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "W8",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    },
+    {
+      "label": "V32",
+      "policy": "CPU_AND_NE",
+      "passed": true
+    }
+  ]
+}

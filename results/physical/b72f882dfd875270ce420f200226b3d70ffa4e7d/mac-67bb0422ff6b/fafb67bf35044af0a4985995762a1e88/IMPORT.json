@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "1ca12520114eaf1d52f5fd91a238a4dc93c406e5a4f95ddfdf7b9a33bf2fe47d",
+  "cells": [
+    {
+      "label": "Control",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "W8",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    },
+    {
+      "label": "V32",
+      "passed": true,
+      "policy": "CPU_AND_NE"
+    }
+  ],
+  "compared_to_operator_kit": true,
+  "device_tag": "mac-67bb0422ff6b",
+  "files": 29,
+  "placement": "NOT DEMONSTRATED",
+  "private_review_required": true,
+  "run_id": "fafb67bf35044af0a4985995762a1e88",
+  "source_commit": "b72f882dfd875270ce420f200226b3d70ffa4e7d",
+  "verification": "Manifest, structural binding and available local source commit; not proof of hardware placement or external attestation."
+}
